@@ -125,31 +125,34 @@ summary:hover, summary:focus-visible {
   padding: 1.25rem 0;
 }
 
-h3, time {
-  color: var(--muted);
-  font: inherit;
-  font-variant-numeric: tabular-nums;
-}
-
 h3 {
   margin-bottom: .875rem;
+  color: var(--muted);
+  font: inherit;
 }
 
 dl {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: .75rem 1rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .selection {
   border-top: var(--rule);
   padding: 1.25rem 0;
-  row-gap: .875rem;
 }
 
 .selection dt {
-  display: grid;
-  grid-template-columns: clamp(3.25rem, 6vw, 5rem) 1fr;
+  margin-bottom: .125rem;
+  text-wrap: balance;
+}
+
+.selection dd {
+  color: var(--muted);
+  font-size: .9375rem;
+  text-wrap: pretty;
+}
+
+dd + dt {
+  margin-top: 1.125rem;
 }
 
 small {
@@ -166,37 +169,20 @@ dt span {
   font-size: .875rem;
 }
 
-dd {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-@container (max-width: 25rem) {
-  .selection {
-    font-size: .9375rem;
-    letter-spacing: -.01em;
-    column-gap: .5rem;
-    row-gap: .75rem;
-  }
-}
-
-@container (max-width: 18rem) {
-  dl, .selection dt {
-    display: block;
+@container (min-width: 18rem) {
+  details dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .75rem 1rem;
   }
 
-  time::after {
-    content: " · ";
+  details dt {
+    margin-top: 0;
   }
 
-  dd {
-    text-align: left;
-    color: var(--muted);
-  }
-
-  dd + dt {
-    margin-top: 1rem;
+  details dd {
+    text-align: right;
+    white-space: nowrap;
   }
 }
 
