@@ -20,6 +20,8 @@ img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 2 / 1;
+  max-height: 80svh;
   object-fit: cover;
   object-position: 63% 60%;
 }
@@ -29,35 +31,41 @@ figcaption {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 3rem 1.5rem 1.25rem;
-  background: linear-gradient(transparent, #26170866);
+  padding: 2.5rem 1.25rem 1rem;
+  background: linear-gradient(transparent, #24160888);
   color: white;
   font-size: .75rem;
 }
 
 main {
-  max-width: 35rem;
+  max-width: 36rem;
   margin: 0 auto;
-  padding: 2.25rem 5%;
+  padding: 1.75rem 5%;
+  overflow-wrap: anywhere;
 }
 
 h1, h2 {
-  font: normal 3.5rem/1 "Times New Roman", Times, serif;
-  letter-spacing: -.055em;
+  font: normal clamp(3rem, 5.2vw, 4.25rem)/1 "Times New Roman", Times, serif;
+  letter-spacing: -.047em;
 }
 
 p {
   margin: 1em 0 0;
+  font-size: clamp(.9375rem, 3.9vw, 1rem);
   letter-spacing: -.01em;
   line-height: 1.55;
   text-wrap: balance;
+}
+
+p + p {
+  margin-top: .6em;
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
   gap: .5rem 1.25rem;
-  margin-top: 1.25rem;
+  margin-top: .5rem;
 }
 
 a {
@@ -72,17 +80,31 @@ p a {
 
 nav a, footer a {
   color: var(--accent);
-  padding: .25rem 0;
+  padding: .7rem 0;
   font-size: .9375rem;
+}
+
+nav a:last-child {
+  padding-inline: .5rem;
+  margin-left: -.5rem;
+}
+
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 a:hover, a:focus-visible {
   text-decoration-thickness: 2px;
 }
 
+#races {
+  container-type: inline-size;
+}
+
 h2 {
-  margin: 3rem 0 1rem;
-  font-size: 2.125rem;
+  margin: 2.25rem 0 1rem;
+  font-size: 1.875rem;
   letter-spacing: -.035em;
 }
 
@@ -103,9 +125,13 @@ summary:hover, summary:focus-visible {
   padding: 1.25rem 0;
 }
 
+h3, time {
+  color: var(--muted);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
 h3 {
-  color: var(--accent);
-  font: normal 1rem/1.45 ui-monospace, "Courier New", monospace;
   margin-bottom: .875rem;
 }
 
@@ -115,13 +141,20 @@ dl {
   gap: .75rem 1rem;
 }
 
-dt {
-  overflow-wrap: anywhere;
+.selection {
+  border-top: var(--rule);
+  padding: 1.25rem 0;
+  row-gap: .875rem;
+}
+
+.selection dt {
+  display: grid;
+  grid-template-columns: clamp(3.25rem, 6vw, 5rem) 1fr;
 }
 
 small {
-  margin-left: .2rem;
-  font: .75rem ui-monospace, "Courier New", monospace;
+  font-size: .75rem;
+  margin-left: .15em;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -139,39 +172,57 @@ dd {
   white-space: nowrap;
 }
 
-@media (max-width: 23rem) {
-  p {
-    font-size: .875rem;
-    letter-spacing: -.02em;
+@container (max-width: 25rem) {
+  .selection {
+    font-size: .9375rem;
+    letter-spacing: -.01em;
+    column-gap: .5rem;
+    row-gap: .75rem;
   }
 }
 
-@media (min-width: 55rem) and (min-aspect-ratio: 1/1) {
+@container (max-width: 18rem) {
+  dl, .selection dt {
+    display: block;
+  }
+
+  time::after {
+    content: " · ";
+  }
+
+  dd {
+    text-align: left;
+    color: var(--muted);
+  }
+
+  dd + dt {
+    margin-top: 1rem;
+  }
+}
+
+@media (min-width: 41rem) and (min-aspect-ratio: 1/1) {
   body {
     display: grid;
-    grid-template-columns: 45% 1fr;
+    grid-template-columns: 44% minmax(0, 1fr);
   }
 
   figure {
     position: sticky;
     top: 0;
-    height: 100vh;
+    height: 100svh;
   }
 
   img {
+    max-height: none;
     height: 100%;
   }
 
   main {
-    padding: 4rem 5.5vw;
-  }
-
-  h1 {
-    font-size: 4.75rem;
+    padding: clamp(2rem, 9vh, 10rem) 5vw 2rem;
   }
 }
 
-@media (min-width: 72rem) {
+@container (min-width: 31rem) {
   #races section {
     display: grid;
     grid-template-columns: 5rem minmax(0, 1fr);
