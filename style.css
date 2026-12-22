@@ -86,9 +86,21 @@ h2 {
   letter-spacing: -.035em;
 }
 
+summary {
+  cursor: pointer;
+  color: var(--accent);
+  border-top: var(--rule);
+  padding: 1.25rem 0;
+}
+
+summary:hover, summary:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
 #races section, footer {
   border-top: var(--rule);
-  padding: 1.5rem 0;
+  padding: 1.25rem 0;
 }
 
 h3 {
@@ -100,7 +112,7 @@ h3 {
 dl {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: .875rem 1rem;
+  gap: .75rem 1rem;
 }
 
 dt {
@@ -127,6 +139,13 @@ dd {
   white-space: nowrap;
 }
 
+@media (max-width: 23rem) {
+  p {
+    font-size: .875rem;
+    letter-spacing: -.02em;
+  }
+}
+
 @media (min-width: 55rem) and (min-aspect-ratio: 1/1) {
   body {
     display: grid;
@@ -144,15 +163,11 @@ dd {
   }
 
   main {
-    padding: 5rem 5.5vw;
+    padding: 4rem 5.5vw;
   }
 
   h1 {
     font-size: 4.75rem;
-  }
-
-  h2 {
-    margin-top: 4rem;
   }
 }
 
