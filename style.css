@@ -38,7 +38,7 @@ figcaption {
 main {
   max-width: 35rem;
   margin: 0 auto;
-  padding: 2.25rem 6%;
+  padding: 2.25rem 5%;
 }
 
 h1, h2 {
@@ -48,9 +48,9 @@ h1, h2 {
 
 p {
   margin: 1em 0 0;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  text-wrap: pretty;
+  letter-spacing: -.01em;
+  line-height: 1.55;
+  text-wrap: balance;
 }
 
 nav {
@@ -64,6 +64,10 @@ a {
   color: inherit;
   text-underline-offset: .25em;
   text-decoration-thickness: 1px;
+}
+
+p a {
+  text-decoration-color: var(--accent);
 }
 
 nav a, footer a {
